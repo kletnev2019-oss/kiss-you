@@ -1,10 +1,9 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Для Анютки</title>
+    <title>Для моей любимой блонды</title>
     <style>
         body {
             margin: 0;
@@ -32,13 +31,13 @@
 
         h1 {
             color: #ff3366;
-            font-size: 2.8em;
+            font-size: 2.4em;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .message {
-            font-size: 1.5em;
+            font-size: 1.35em;
             color: #333;
             line-height: 1.6;
             margin-bottom: 30px;
@@ -46,6 +45,7 @@
             background: #fff0f5;
             border-radius: 15px;
             border-left: 5px solid #ff3366;
+            word-wrap: break-word;
         }
 
         .signature {
@@ -68,6 +68,17 @@
             margin-top: 30px;
             font-size: 1em;
             color: #888;
+        }
+
+        .share-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 14px;
+            background: #ff6b8b;
+            color: #fff;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
         }
 
         /* Анимация сердцебиения */
@@ -98,20 +109,23 @@
     </style>
 </head>
 <body>
-    <div class="valentine-card">
-        <h1>💌 Для моей Анютки 💌</h1>
+    <div class="valentine-card" id="card">
+        <h1>💌 Для моей любимой блонды 💌</h1>
         
         <div class="message">
-            Каждая секунда без тебя длится вечность. <br>
-            Я скучаю по твоей улыбке, по твоему смеху, <br>
-            по каждому мгновению, проведённому вместе. <br>
-            Ты — самое дорогое, что у меня есть. 💖
+            Думаю о тебе не переставая, miss u baby👩🏼‍❤️‍💋‍👨🏽<br>
+            Нуждаюсь в твоих объятиях.<br><br>
+            КАКАО РЕЗКО БЕЗ ЯБЛОК САЛАТ ОДОБРЯЕТСЯ
         </div>
 
         <div class="hearts">❤️ 🧡 💛 💚 💙 💜</div>
 
-        <div class="signature">Love U!</div>
-        <div class="footer">Этот сайт создан с любовью только для тебя</div>
+        <div class="signature">Всегда твой</div>
+        <div class="footer">
+            Этот сайт создан с любовью только для тебя
+            <br>
+            <a href="#" id="open-card" class="share-link">Открыть валентинку</a>
+        </div>
     </div>
 
     <script>
@@ -134,9 +148,33 @@
             }, 5000);
         }
 
-        // Создаем несколько сердечек каждые 300мс
+        // Создаем несколько сердечков каждые 300мс
         setInterval(createHearts, 300);
+
+        // Открыть отдельную вкладку с "чистой" валентинкой
+        document.getElementById('open-card').addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const styles = document.querySelector('style').outerHTML;
+            const cardHtml = document.getElementById('card').outerHTML;
+
+            const newWin = window.open('', '_blank');
+            const html = `<!doctype html>
+<html lang='ru'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Для моей любимой блонды</title>
+${styles}
+</head>
+<body style='margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(45deg,#ffafbd,#ffc3a0);'>
+${cardHtml}
+</body>
+</html>`;
+
+            newWin.document.write(html);
+            newWin.document.close();
+        });
     </script>
 </body>
 </html>
-```
