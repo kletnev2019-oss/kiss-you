@@ -1,0 +1,142 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Анютки</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, #ffafbd, #ffc3a0);
+            font-family: 'Arial', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .valentine-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            animation: heartbeat 1.5s infinite;
+            position: relative;
+            border: 8px solid #ff6b8b;
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            font-size: 1.5em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #fff0f5;
+            border-radius: 15px;
+            border-left: 5px solid #ff3366;
+        }
+
+        .signature {
+            font-size: 2.2em;
+            color: #ff3366;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #ffafbd;
+            margin-top: 20px;
+        }
+
+        .hearts {
+            font-size: 2em;
+            color: #ff3366;
+            margin: 20px 0;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 1em;
+            color: #888;
+        }
+
+        /* Анимация сердцебиения */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Анимация парящих сердечек */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Падающие сердечки на фоне */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 51, 102, 0.3);
+            animation: fall linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            to { top: 100vh; }
+        }
+    </style>
+</head>
+<body>
+    <div class="valentine-card">
+        <h1>💌 Для моей Анютки 💌</h1>
+        
+        <div class="message">
+            Каждая секунда без тебя длится вечность. <br>
+            Я скучаю по твоей улыбке, по твоему смеху, <br>
+            по каждому мгновению, проведённому вместе. <br>
+            Ты — самое дорогое, что у меня есть. 💖
+        </div>
+
+        <div class="hearts">❤️ 🧡 💛 💚 💙 💜</div>
+
+        <div class="signature">Love U!</div>
+        <div class="footer">Этот сайт создан с любовью только для тебя</div>
+    </div>
+
+    <script>
+        // Создаем падающие сердечки на фоне
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.classList.add('heart');
+            
+            // Случайная позиция и размер
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            
+            document.body.appendChild(heart);
+            
+            // Удаляем сердечко после анимации
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Создаем несколько сердечек каждые 300мс
+        setInterval(createHearts, 300);
+    </script>
+</body>
+</html>
+```
